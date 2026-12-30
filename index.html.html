@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROY'S DECOR — Bespoke Interior Architecture &amp; Artistry</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cinzel (Regal Display), Cormorant Garamond (Calligraphic Italic & Editorial Serif), & Lora (Artistic Readable Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Lora:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#FAF5F0',
+            oatmeal: '#F2EBE2',
+            stone: '#E5DDD0',
+            charcoal: '#1E1B18',
+            espresso: '#332C25',
+            taupe: '#6D6357',
+            bronze: '#9A723A',
+            'bronze-dark': '#7D5826',
+            olive: '#787A67',
+          },
+          fontFamily: {
+            display: ['"Cinzel"', 'Georgia', 'serif'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            body: ['"Lora"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF5F0;
+      color: #1E1B18;
+      font-family: 'Lora', Georgia, serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, .font-regal {
+      font-family: 'Cinzel', Georgia, serif;
+    }
+
+    h3, .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .font-ui {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+
+    /* Architectural Arch Masks */
+    .arch-top {
+      border-top-left-radius: 9999px;
+      border-top-right-radius: 9999px;
+    }
+
+    .pill-frame {
+      border-radius: 9999px;
+    }
+
+    /* Smooth View Transitions */
+    .page-view {
+      animation: fadeSlideUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Subtle Image Hover Zoom */
+    .img-zoom-wrap {
+      overflow: hidden;
+    }
+    .img-zoom-wrap img {
+      transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .img-zoom-wrap:hover img {
+      transform: scale(1.05);
+    }
+
+    /* Active Nav Underline */
+    .nav-link {
+      position: relative;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0%;
+      height: 1.5px;
+      background-color: #9A723A;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+    .nav-link.active {
+      color: #1E1B18;
+      font-weight: 600;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF5F0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D5C8B6;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #9A723A;
+    }
+
+    /* Hero Slider & Press Carousel Transitions */
+    .hero-slide {
+      opacity: 0;
+      transform: scale(1.04);
+      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+    }
+    .hero-slide.active {
+      opacity: 1;
+      transform: scale(1);
+      pointer-events: auto;
+    }
+
+    @keyframes sliderProgress {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+    .animate-slider-progress {
+      animation: sliderProgress 4.5s linear forwards;
+    }
+    .paused-progress {
+      animation-play-state: paused !important;
+    }
+
+    /* Continuous Uninterrupted Infinite Logo Marquee */
+    @keyframes marqueeScroll {
+      0% {
+        transform: translate3d(0, 0, 0);
+      }
+      100% {
+        transform: translate3d(-50%, 0, 0);
+      }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 32s linear infinite;
+      will-change: transform;
+    }
+    .marquee-mask {
+      mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-bronze/20 selection:text-charcoal">
+
+  <!-- ==================== STICKY TOP NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-50 bg-alabaster/95 backdrop-blur-md border-b border-bronze/15 transition-all">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 h-24 flex items-center justify-between">
+      
+      <!-- Brand Logo: Roy's Decor with Custom Ornate Floral Oval Crest & Interlocking AR Monogram SVG -->
+      <button onclick="switchPage('about')" class="flex items-center gap-3.5 text-left group focus:outline-none">
+        <div class="w-12 h-16 sm:w-14 sm:h-[74px] flex items-center justify-center shrink-0 transition-transform duration-500 group-hover:scale-105">
+          <!-- Ornate Botanical Crest & Interlocking Calligraphic AR Monogram -->
+          <svg viewBox="0 0 220 290" class="w-full h-full overflow-visible" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Roy's Decor Crest">
+            <defs>
+              <linearGradient id="roysGold" x1="20" y1="15" x2="200" y2="275" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#C49E63"/>
+                <stop offset="50%" stop-color="#9A723A"/>
+                <stop offset="100%" stop-color="#7D5826"/>
+              </linearGradient>
+            </defs>
+            <!-- Outer & Inner Delicate Baroque Oval Frame -->
+            <path d="M110 14 C124 26, 146 24, 158 38 C172 52, 188 74, 192 104 C198 134, 198 156, 192 186 C188 216, 172 238, 158 252 C146 266, 124 264, 110 276 C96 264, 74 266, 62 252 C48 238, 32 216, 28 186 C22 156, 22 134, 28 104 C32 74, 48 52, 62 38 C74 24, 96 26, 110 14 Z" stroke="url(#roysGold)" stroke-width="1.6"/>
+            <path d="M110 22 C122 33, 142 31, 152 44 C165 56, 179 77, 183 105 C189 134, 189 156, 183 185 C179 213, 165 234, 152 246 C142 259, 122 257, 110 268 C98 257, 78 259, 68 246 C55 234, 41 213, 37 185 C31 156, 31 134, 37 105 C41 77, 55 56, 68 44 C78 31, 98 33, 110 22 Z" stroke="url(#roysGold)" stroke-width="0.9" stroke-dasharray="14 3 6 3"/>
+            
+            <!-- Top & Bottom Finial Fleur Scrolls -->
+            <path d="M110 6 C113 13, 113 19, 110 24 C107 19, 107 13, 110 6 Z" stroke="url(#roysGold)" stroke-width="1.2" fill="#FAF5F0"/>
+            <path d="M101 18 C95 12, 88 16, 93 22 M119 18 C125 12, 132 16, 127 22" stroke="url(#roysGold)" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M110 284 C113 277, 113 271, 110 266 C107 271, 107 277, 110 284 Z" stroke="url(#roysGold)" stroke-width="1.2" fill="#FAF5F0"/>
+            <path d="M101 272 C95 278, 88 274, 93 268 M119 272 C125 278, 132 274, 127 268" stroke="url(#roysGold)" stroke-width="1.2" stroke-linecap="round"/>
+
+            <!-- Side Baroque Volutes & Botanical Olive/Laurel Sprigs -->
+            <path d="M26 145 C16 140, 16 130, 25 132 M26 145 C16 150, 16 160, 25 158" stroke="url(#roysGold)" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M194 145 C204 140, 204 130, 195 132 M194 145 C204 150, 204 160, 195 158" stroke="url(#roysGold)" stroke-width="1.3" stroke-linecap="round"/>
+            
+            <!-- Left Botanical Sprigs -->
+            <path d="M47 64 C55 56, 63 50, 68 44 M54 57 L48 52 M59 53 L62 46" stroke="url(#roysGold)" stroke-width="1" stroke-linecap="round"/>
+            <path d="M35 112 C28 106, 22 102, 18 96 M28 106 L22 108 M24 101 L26 95" stroke="url(#roysGold)" stroke-width="1" stroke-linecap="round"/>
+            <path d="M35 178 C28 184, 22 188, 18 194 M28 184 L22 182 M24 189 L26 195" stroke="url(#roysGold)" stroke-width="1" stroke-linecap="round"/>
+            <path d="M47 226 C55 234, 63 240, 68 246 M54 233 L48 238 M59 237 L62 244" stroke="url(#roysGold)" stroke-width="1" stroke-linecap="round"/>
+
+            <!-- Right Botanical Sprigs -->
+            <path d="M173 64 C165 56, 157 50, 152 44 M166 57 L172 52 M161 53 L158 46" stroke="url(#roysGold)" stroke-width="1" stroke-linecap="round"/>
+            <path d="M185 112 C192 106, 198 102, 202 96 M192 106 L198 108 M196 101 L194 95" stroke="url(#roysGold)" stroke-width="1" stroke-linecap="round"/>
+            <path d="M185 178 C192 184, 198 188, 202 194 M192 184 L198 182 M196 189 L194 195" stroke="url(#roysGold)" stroke-width="1" stroke-linecap="round"/>
+            <path d="M173 226 C165 234, 157 240, 152 246 M166 233 L172 238 M161 237 L158 244" stroke="url(#roysGold)" stroke-width="1" stroke-linecap="round"/>
+
+            <!-- Interlocking Calligraphic "A" & "R" Monogram -->
+            <path d="M56 144 C56 156, 72 156, 84 140 C102 118, 128 96, 156 84 C140 106, 124 130, 114 156" stroke="#855C27" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M111 142 C110 112, 92 92, 74 96 C60 100, 62 124, 82 134 C100 142, 122 140, 134 132" stroke="#855C27" stroke-width="2.1" stroke-linecap="round"/>
+            <path d="M148 138 C126 138, 108 156, 98 176 C88 196, 72 212, 62 204 C54 196, 60 174, 78 168 C94 162, 104 176, 96 188" stroke="#855C27" stroke-width="2.3" stroke-linecap="round"/>
+            <path d="M132 142 L106 188" stroke="#855C27" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M126 144 C144 138, 158 148, 152 166 C146 182, 126 188, 112 182 C122 192, 130 212, 144 222 C154 228, 166 222, 168 210" stroke="#855C27" stroke-width="2.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <span class="font-regal text-xl sm:text-[25px] tracking-[0.12em] font-semibold text-charcoal block leading-none">ROY'S DECOR</span>
+          <span class="font-editorial italic text-xs sm:text-sm tracking-[0.12em] text-bronze block mt-1">Bespoke Interior Artistry</span>
+        </div>
+      </button>
+
+      <!-- Desktop Navigation Menu (Exact 5 requested items) -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-8 lg:gap-11 text-[12px] uppercase tracking-[0.18em] text-taupe">
+        <button onclick="switchPage('about')" data-nav="about" class="nav-link active py-1 transition-colors hover:text-charcoal">About Us</button>
+        <button onclick="switchPage('project')" data-nav="project" class="nav-link py-1 transition-colors hover:text-charcoal">Project</button>
+        <button onclick="switchPage('service')" data-nav="service" class="nav-link py-1 transition-colors hover:text-charcoal">Service</button>
+        <button onclick="switchPage('testimonials')" data-nav="testimonials" class="nav-link py-1 transition-colors hover:text-charcoal">Testimonials</button>
+        <button onclick="switchPage('contact')" data-nav="contact" class="nav-link py-1 transition-colors hover:text-charcoal">Contact</button>
+      </nav>
+
+      <!-- Desktop Quick CTA + Mobile Hamburger Button -->
+      <div class="flex items-center gap-3">
+        <button onclick="scrollToContactForm()" class="font-ui hidden lg:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-charcoal text-alabaster text-xs uppercase tracking-[0.16em] hover:bg-bronze transition-colors duration-300">
+          <span>Commission Inquiry</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Open Navigation Menu" class="md:hidden p-2.5 rounded-full border border-bronze/25 text-charcoal hover:bg-oatmeal transition-colors">
+          <svg id="hamburger-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <svg id="close-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Slide-Down Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-alabaster border-b border-bronze/15 px-6 pt-4 pb-8 shadow-lg">
+      <div class="font-ui flex flex-col space-y-4 text-sm uppercase tracking-[0.18em] text-taupe">
+        <button onclick="switchPage('about'); toggleMobileMenu()" data-nav-mobile="about" class="text-left py-2 border-b border-charcoal/5 font-medium text-charcoal">About Us</button>
+        <button onclick="switchPage('project'); toggleMobileMenu()" data-nav-mobile="project" class="text-left py-2 border-b border-charcoal/5 hover:text-charcoal">Project</button>
+        <button onclick="switchPage('service'); toggleMobileMenu()" data-nav-mobile="service" class="text-left py-2 border-b border-charcoal/5 hover:text-charcoal">Service</button>
+        <button onclick="switchPage('testimonials'); toggleMobileMenu()" data-nav-mobile="testimonials" class="text-left py-2 border-b border-charcoal/5 hover:text-charcoal">Testimonials</button>
+        <button onclick="switchPage('contact'); toggleMobileMenu()" data-nav-mobile="contact" class="text-left py-2 border-b border-charcoal/5 hover:text-charcoal">Contact</button>
+        <button onclick="toggleMobileMenu(); scrollToContactForm()" class="mt-2 w-full py-3.5 rounded-full bg-charcoal text-alabaster text-xs uppercase tracking-[0.18em] text-center">
+          Begin Your Commission
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== DYNAMIC PAGE VIEWS CONTAINER ==================== -->
+  <main id="main-content" class="min-h-[60vh]">
+    <!-- Injected dynamically via JS based on active route -->
+  </main>
+
+  <!-- ==================== PERSISTENT CONTACT FORM ON EVERY PAGE ==================== -->
+  <section id="persistent-contact-section" class="bg-oatmeal border-t border-bronze/20 py-20 lg:py-28 relative overflow-hidden">
+    <!-- Subtle Decorative Roy's Decor Crest Watermark Background -->
+    <svg class="absolute -right-12 -bottom-16 w-80 h-[420px] text-bronze/10 pointer-events-none" viewBox="0 0 220 290" fill="none">
+      <path d="M110 14 C124 26, 146 24, 158 38 C172 52, 188 74, 192 104 C198 134, 198 156, 192 186 C188 216, 172 238, 158 252 C146 266, 124 264, 110 276 C96 264, 74 266, 62 252 C48 238, 32 216, 28 186 C22 156, 22 134, 28 104 C32 74, 48 52, 62 38 C74 24, 96 26, 110 14 Z" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M56 144 C56 156, 72 156, 84 140 C102 118, 128 96, 156 84 C140 106, 124 130, 114 156" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M126 144 C144 138, 158 148, 152 166 C146 182, 126 188, 112 182 C122 192, 130 212, 144 222" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        
+        <!-- Left Column: Editorial Invitation & Atelier Details -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="font-ui inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-alabaster border border-bronze/20 text-[11px] uppercase tracking-[0.2em] text-bronze">
+            <span class="w-1.5 h-1.5 rounded-full bg-bronze"></span>
+            <span>Private Atelier Consultation</span>
+          </div>
+          
+          <h2 class="font-regal text-3xl sm:text-4xl lg:text-[44px] font-normal leading-[1.15] text-charcoal">
+            Entrust your vision to <span class="font-editorial italic text-bronze text-4xl sm:text-5xl">Roy's Decor.</span>
+          </h2>
+          
+          <p class="text-taupe text-sm sm:text-base leading-relaxed">
+            Every masterpiece begins with an intimate conversation. Whether commissioning a bespoke residence, heritage restoration, or hand-crafted furniture suite, our principal artists review every inquiry personally within 24 hours.
+          </p>
+
+          <!-- Studio Direct Contact Card -->
+          <div class="pt-4 border-t border-bronze/15 space-y-4 text-sm">
+            <div class="flex items-start gap-3.5">
+              <div class="w-9 h-9 rounded-full bg-alabaster flex items-center justify-center text-bronze shrink-0 border border-bronze/20">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              </div>
+              <div>
+                <p class="font-ui text-[11px] uppercase tracking-[0.16em] text-taupe">Flagship Design Atelier</p>
+                <p class="text-charcoal font-medium mt-0.5">Sector 29, Faridabad, Haryana</p>
+                <p class="text-taupe text-xs mt-1">Kolkata Studio: Bijoygarh, Jadavpur, Kolkata-700092</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5">
+              <div class="w-9 h-9 rounded-full bg-alabaster flex items-center justify-center text-bronze shrink-0 border border-bronze/20">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              </div>
+              <div>
+                <p class="font-ui text-[11px] uppercase tracking-[0.16em] text-taupe">Direct Commissions</p>
+                <p class="text-charcoal font-medium mt-0.5">atelier@roysdecor.in &nbsp;•&nbsp; +91 (129) 408-9210</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Consultation Form -->
+        <div class="lg:col-span-7 bg-alabaster rounded-3xl p-7 sm:p-10 lg:p-12 border border-bronze/20 shadow-[0_20px_50px_rgba(30,27,24,0.05)]">
+          <form id="universal-contact-form" onsubmit="handleContactSubmit(event)" class="space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <!-- Full Name -->
+              <div>
+                <label for="cf-name" class="font-ui block text-[11px] uppercase tracking-[0.18em] text-taupe mb-2">Full Name *</label>
+                <input type="text" id="cf-name" required placeholder="Arundhati Sen"
+                  class="w-full px-4 py-3.5 rounded-xl bg-oatmeal/60 border border-bronze/20 text-charcoal placeholder:text-taupe/50 text-sm focus:outline-none focus:border-bronze focus:bg-white transition-all" />
+              </div>
+
+              <!-- Email Address -->
+              <div>
+                <label for="cf-email" class="font-ui block text-[11px] uppercase tracking-[0.18em] text-taupe mb-2">Email Address *</label>
+                <input type="email" id="cf-email" required placeholder="arundhati@domain.com"
+                  class="w-full px-4 py-3.5 rounded-xl bg-oatmeal/60 border border-bronze/20 text-charcoal placeholder:text-taupe/50 text-sm focus:outline-none focus:border-bronze focus:bg-white transition-all" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+              <!-- Phone Number -->
+              <div>
+                <label for="cf-phone" class="font-ui block text-[11px] uppercase tracking-[0.18em] text-taupe mb-2">Phone Number</label>
+                <input type="tel" id="cf-phone" placeholder="+91 98300 00000"
+                  class="w-full px-4 py-3.5 rounded-xl bg-oatmeal/60 border border-bronze/20 text-charcoal placeholder:text-taupe/50 text-sm focus:outline-none focus:border-bronze focus:bg-white transition-all" />
+              </div>
+
+              <!-- Project Type -->
+              <div>
+                <label for="cf-type" class="font-ui block text-[11px] uppercase tracking-[0.18em] text-taupe mb-2">Commission Scope *</label>
+                <select id="cf-type" required
+                  class="w-full px-4 py-3.5 rounded-xl bg-oatmeal/60 border border-bronze/20 text-charcoal text-sm focus:outline-none focus:border-bronze focus:bg-white transition-all">
+                  <option value="Bespoke Residential Interior">Bespoke Residential</option>
+                  <option value="Heritage Villa & Estate">Heritage Estate</option>
+                  <option value="Boutique Hospitality & Lounge">Boutique Hospitality</option>
+                  <option value="Custom Artisan Furniture & Art">Artisan Furniture &amp; Curation</option>
+                </select>
+              </div>
+
+              <!-- Estimated Budget -->
+              <div>
+                <label for="cf-budget" class="font-ui block text-[11px] uppercase tracking-[0.18em] text-taupe mb-2">Investment Tier (INR)</label>
+                <select id="cf-budget"
+                  class="w-full px-4 py-3.5 rounded-xl bg-oatmeal/60 border border-bronze/20 text-charcoal text-sm focus:outline-none focus:border-bronze focus:bg-white transition-all">
+                  <option value="₹25 Lakhs – ₹50 Lakhs">₹25 Lakhs – ₹50 Lakhs</option>
+                  <option value="₹50 Lakhs – ₹1.2 Crore" selected>₹50 Lakhs – ₹1.2 Crore</option>
+                  <option value="₹1.2 Crore – ₹2.5 Crore">₹1.2 Crore – ₹2.5 Crore</option>
+                  <option value="₹2.5 Crore+ Turnkey">₹2.5 Crore+ Turnkey</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Message -->
+            <div>
+              <label for="cf-message" class="font-ui block text-[11px] uppercase tracking-[0.18em] text-taupe mb-2">Artistic Brief &amp; Property Location *</label>
+              <textarea id="cf-message" rows="3" required placeholder="Share the story of your space, architectural character, and desired timeline..."
+                class="w-full px-4 py-3.5 rounded-xl bg-oatmeal/60 border border-bronze/20 text-charcoal placeholder:text-taupe/50 text-sm focus:outline-none focus:border-bronze focus:bg-white transition-all resize-none"></textarea>
+            </div>
+
+            <!-- Submit Button & Current Page Indicator -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+              <span class="font-ui text-xs text-taupe">
+                Inquiring from: <strong id="form-page-context" class="font-semibold text-charcoal uppercase tracking-wider">About Us</strong>
+              </span>
+              <button type="submit"
+                class="font-ui inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-charcoal text-alabaster text-xs uppercase tracking-[0.18em] hover:bg-bronze transition-all duration-300 shadow-sm cursor-pointer">
+                <span>Request Private Consultation</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </button>
+            </div>
+          </form>
+
+          <!-- Instant Confirmation Message Box (Hidden by default) -->
+          <div id="contact-success-box" class="hidden py-10 text-center space-y-4">
+            <div class="w-14 h-14 rounded-full bg-bronze/15 text-bronze mx-auto flex items-center justify-center">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <h3 class="font-editorial italic text-3xl text-charcoal">Your artistic brief has been received.</h3>
+            <p id="success-detail-text" class="text-sm text-taupe max-w-md mx-auto leading-relaxed">
+              Thank you. Our principal design director at Roy's Decor will reach out within one business day to arrange your private consultation.
+            </p>
+            <button onclick="resetContactForm()" class="font-ui mt-2 inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-bronze/30 text-xs uppercase tracking-[0.16em] text-charcoal hover:bg-oatmeal transition-colors">
+              Send Another Inquiry
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== EDITORIAL FOOTER ==================== -->
+  <footer class="bg-charcoal text-alabaster/80 py-16 border-t border-bronze/20">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-alabaster/10">
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-3.5">
+            <!-- Roy's Decor Ornate Crest Emblem in Footer -->
+            <svg viewBox="0 0 220 290" class="w-11 h-14 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M110 14 C124 26, 146 24, 158 38 C172 52, 188 74, 192 104 C198 134, 198 156, 192 186 C188 216, 172 238, 158 252 C146 266, 124 264, 110 276 C96 264, 74 266, 62 252 C48 238, 32 216, 28 186 C22 156, 22 134, 28 104 C32 74, 48 52, 62 38 C74 24, 96 26, 110 14 Z" stroke="#C49E63" stroke-width="1.8"/>
+              <path d="M56 144 C56 156, 72 156, 84 140 C102 118, 128 96, 156 84 C140 106, 124 130, 114 156" stroke="#C49E63" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M111 142 C110 112, 92 92, 74 96 C60 100, 62 124, 82 134 C100 142, 122 140, 134 132" stroke="#C49E63" stroke-width="2.1" stroke-linecap="round"/>
+              <path d="M132 142 L106 188" stroke="#C49E63" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M126 144 C144 138, 158 148, 152 166 C146 182, 126 188, 112 182 C122 192, 130 212, 144 222 C154 228, 166 222, 168 210" stroke="#C49E63" stroke-width="2.8" stroke-linecap="round"/>
+            </svg>
+            <div>
+              <span class="font-regal text-2xl tracking-[0.14em] text-alabaster block">ROY'S DECOR</span>
+              <span class="font-editorial italic text-sm text-bronze">Where Artistry Inhabits Architecture</span>
+            </div>
+          </div>
+          <p class="text-sm text-alabaster/65 max-w-sm leading-relaxed">
+            Celebrating hand-drawn architectural precision, master artisan joinery, and soulful material curation. Every space crafted by Roy's Decor is a living work of art.
+          </p>
+        </div>
+
+        <div class="md:col-span-3 space-y-3">
+          <p class="font-ui text-[11px] uppercase tracking-[0.2em] text-bronze">Navigation</p>
+          <ul class="space-y-2 text-sm text-alabaster/70">
+            <li><button onclick="switchPage('about')" class="hover:text-alabaster transition-colors">About Us</button></li>
+            <li><button onclick="switchPage('project')" class="hover:text-alabaster transition-colors">Project</button></li>
+            <li><button onclick="switchPage('service')" class="hover:text-alabaster transition-colors">Service</button></li>
+            <li><button onclick="switchPage('testimonials')" class="hover:text-alabaster transition-colors">Testimonials</button></li>
+            <li><button onclick="switchPage('contact')" class="hover:text-alabaster transition-colors">Contact</button></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4 space-y-3">
+          <p class="font-ui text-[11px] uppercase tracking-[0.2em] text-bronze">Ateliers &amp; Workshops</p>
+          <p class="text-sm text-alabaster/70">Flagship Atelier — Sector 29, Faridabad, Haryana</p>
+          <p class="text-sm text-alabaster/70">Kolkata Studio — Bijoygarh, Jadavpur, Kolkata-700092</p>
+          <p class="text-sm text-alabaster/70 pt-2">Instagram &nbsp;•&nbsp; Pinterest &nbsp;•&nbsp; Architectural Digest India</p>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-alabaster/50 font-ui">
+        <p>© 2026 Roy's Decor Interior Architecture &amp; Artistry. All rights reserved.</p>
+        <p>Hand-sketched, artisan-crafted, timelessly lived.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== PROJECT CASE STUDY MODAL ==================== -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal/75 backdrop-blur-sm p-4 sm:p-6 overflow-y-auto">
+    <div class="bg-alabaster rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl border border-bronze/25 my-auto animate-[fadeSlideUp_0.35s_ease]">
+      <div class="relative h-64 sm:h-96 bg-stone">
+        <img id="modal-img" src="" alt="Project Detail" class="w-full h-full object-cover" />
+        <button onclick="closeProjectModal()" aria-label="Close modal" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-alabaster/90 text-charcoal flex items-center justify-center hover:bg-charcoal hover:text-alabaster transition-colors shadow-md">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+        <span id="modal-category" class="font-ui absolute bottom-4 left-6 px-4 py-1.5 rounded-full bg-alabaster/95 backdrop-blur-sm text-[11px] uppercase tracking-[0.18em] text-charcoal">
+          Residential
+        </span>
+      </div>
+
+      <div class="p-6 sm:p-10 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-bronze/15 pb-5">
+          <div>
+            <p id="modal-location" class="font-ui text-xs uppercase tracking-[0.2em] text-bronze">Alipore, Kolkata • 2025</p>
+            <h3 id="modal-title" class="font-regal text-3xl sm:text-4xl text-charcoal mt-1">The Aurelia Residence</h3>
+          </div>
+          <p id="modal-area" class="font-ui text-xs uppercase tracking-[0.16em] text-taupe">4,850 Sq. Ft. • 1,420 Artisan Hours</p>
+        </div>
+
+        <p id="modal-desc" class="text-taupe text-sm sm:text-base leading-relaxed">
+          Detailed architectural summary.
+        </p>
+
+        <!-- Artistic Effort & Craftsmanship Note -->
+        <div class="p-5 rounded-2xl bg-oatmeal/80 border border-bronze/20 flex items-start gap-4">
+          <div class="w-9 h-9 rounded-full bg-alabaster flex items-center justify-center text-bronze shrink-0 border border-bronze/20 mt-0.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+          </div>
+          <div>
+            <p class="font-ui text-[10px] uppercase tracking-[0.18em] text-bronze">Behind the Craft &amp; Effort</p>
+            <p id="modal-craft" class="font-editorial italic text-lg text-charcoal mt-0.5">Hand-carved teak fluted paneling and 14 coats of mineral limewash.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1">
+          <div class="p-4 rounded-2xl bg-oatmeal">
+            <p class="font-ui text-[10px] uppercase tracking-[0.18em] text-taupe">Primary Stone</p>
+            <p id="modal-stone" class="text-sm font-medium text-charcoal mt-1">Honed Makrana &amp; Travertine</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-oatmeal">
+            <p class="font-ui text-[10px] uppercase tracking-[0.18em] text-taupe">Artisan Joinery</p>
+            <p id="modal-wood" class="text-sm font-medium text-charcoal mt-1">Hand-Rubbed Burma Teak</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-oatmeal">
+            <p class="font-ui text-[10px] uppercase tracking-[0.18em] text-taupe">Textiles &amp; Patina</p>
+            <p id="modal-textile" class="text-sm font-medium text-charcoal mt-1">Handloom Silk &amp; Aged Brass</p>
+          </div>
+        </div>
+
+        <div class="pt-4 flex flex-wrap items-center justify-between gap-4">
+          <button onclick="closeProjectModal()" class="font-ui px-6 py-3 rounded-full border border-bronze/30 text-xs uppercase tracking-[0.16em] text-charcoal hover:bg-oatmeal transition-colors">
+            Back to Portfolio
+          </button>
+          <button onclick="closeProjectModal(); scrollToContactForm();" class="font-ui px-7 py-3 rounded-full bg-charcoal text-alabaster text-xs uppercase tracking-[0.16em] hover:bg-bronze transition-colors">
+            Commission Similar Artistry
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION DATA & CONTROLLER ==================== -->
+  <script>
+    // Curated Verified High-Resolution Unsplash Photography
+    const IMAGES = {
+      heroLiving: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=85',
+      archDetail: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=85',
+      minimalKitchen: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85',
+      sereneBedroom: 'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1200&q=85',
+      travertineBath: 'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=85',
+      penthouseLounge: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85',
+      hospitalityLobby: 'https://images.unsplash.com/photo-1618219908412-a29a1bb7b86e?auto=format&fit=crop&w=1200&q=85',
+      commercialGallery: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=85',
+      architectPortrait1: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80',
+      architectPortrait2: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80',
+      materialStone: 'https://images.unsplash.com/photo-1615529182904-14819c35db37?auto=format&fit=crop&w=900&q=80',
+      craftSketching: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1000&q=80',
+      craftWoodwork: 'https://images.unsplash.com/photo-1611269154421-4e27233ac5c7?auto=format&fit=crop&w=1000&q=80'
+    };
+
+    const FALLBACK_IMG = 'https://placehold.co/1200x800/F2EBE2/6D6357?text=Roy%27s+Decor+Artistry';
+
+    // Portfolio Projects Database (Enriched with Artisan Hours & Creative Effort)
+    const PROJECTS = [
+      {
+        id: 'aurelia-pavilion',
+        title: 'The Aurelia Pavilion',
+        category: 'Residential',
+        location: 'Alipore, Kolkata',
+        year: '2025',
+        area: '4,850 Sq. Ft.',
+        artisanHours: '1,640 Artisan Hours',
+        image: IMAGES.heroLiving,
+        stone: 'Honed Roman Travertine',
+        wood: 'Hand-Rubbed Burma Teak',
+        textile: 'Raw Mulberry Silk & Belgian Linen',
+        craftNote: '48 hand-drawn architectural elevations and bespoke brass inlay doors forged by third-generation metalworkers.',
+        description: 'Conceived as a sun-drenched sanctuary, The Aurelia Pavilion dissolves the boundary between lush courtyard gardens and quiet interior architecture through hand-troweled lime plaster walls, monolithic travertine hearths, and custom low-slung teak seating.'
+      },
+      {
+        id: 'mercer-penthouse',
+        title: 'The Mercer Sky Atelier',
+        category: 'Penthouse',
+        location: 'Lutyens’ Delhi, New Delhi',
+        year: '2025',
+        area: '3,600 Sq. Ft.',
+        artisanHours: '1,380 Artisan Hours',
+        image: IMAGES.penthouseLounge,
+        stone: 'Taj Mahal Quartzite',
+        wood: 'Smoked Indian Teak',
+        textile: 'Pashmina Bouclé & Handloom Linen',
+        craftNote: 'Sculptural plaster arches hand-shaped on site over six weeks to capture golden-hour shadows across every room.',
+        description: 'A panoramic residence reimagined by Roy’s Decor with sculptural plaster arches and museum-grade acoustic stillness. Warm antique bronze portals frame sweeping city light while bespoke millwork conceals contemporary living systems.'
+      },
+      {
+        id: 'atelier-kanso',
+        title: 'Kanso Culinary Sanctuary',
+        category: 'Residential',
+        location: 'Ballygunge, Kolkata',
+        year: '2024',
+        area: '2,900 Sq. Ft.',
+        artisanHours: '1,120 Artisan Hours',
+        image: IMAGES.minimalKitchen,
+        stone: 'Basaltina Lava Stone',
+        wood: 'Seasoned Teak & Rosewood',
+        textile: 'Hand-Woven Cane & Cotton',
+        craftNote: 'Mortise-and-tenon joinery crafted without a single visible fastener, paired with hand-hammered brass hardware.',
+        description: 'An exploration of poetic restraint and tactile warmth. Cantilevered stone islands, patinated brass fixtures, and soft diffused daylight turn everyday culinary rituals into meditative stillness.'
+      },
+      {
+        id: 'sanctuary-hotel',
+        title: 'Onda Heritage Boutique Hotel',
+        category: 'Hospitality',
+        location: 'Udaipur, Rajasthan',
+        year: '2024',
+        area: '14,200 Sq. Ft.',
+        artisanHours: '4,200 Artisan Hours',
+        image: IMAGES.hospitalityLobby,
+        stone: 'Hand-Chiseled Udaipur Limestone',
+        wood: 'Reclaimed Heritage Teak',
+        textile: 'Organic Handloom Cotton',
+        craftNote: 'Over 120 custom ceramic vessels, hand-knotted rugs, and carved limestone screens commissioned exclusively for the property.',
+        description: 'An intimate 18-suite sanctuary celebrating vernacular Rajasthani masonry, vaulted lime-plaster ceilings, and artisanal ceramics curated from master regional makers.'
+      },
+      {
+        id: 'vesper-residence',
+        title: 'Vesper Courtyard Villa',
+        category: 'Residential',
+        location: 'Santiniketan, West Bengal',
+        year: '2024',
+        area: '5,200 Sq. Ft.',
+        artisanHours: '1,890 Artisan Hours',
+        image: IMAGES.sereneBedroom,
+        stone: 'Rammed Earth & Laterite',
+        wood: 'Natural Seasoned Teak',
+        textile: 'Hand-Loomed Tussar & Linen',
+        craftNote: 'Custom botanical wall murals hand-painted with natural mineral earth pigments by local fine artists.',
+        description: 'Nestled among ancient mango and sal trees, Vesper Villa pairs breathable earth walls with soft handloom drapery and custom daybed niches designed to track the shifting light.'
+      },
+      {
+        id: 'galerie-lumiere',
+        title: 'Galerie Lumière Salon',
+        category: 'Commercial',
+        location: 'South Mumbai, Maharashtra',
+        year: '2023',
+        area: '2,150 Sq. Ft.',
+        artisanHours: '940 Artisan Hours',
+        image: IMAGES.commercialGallery,
+        stone: 'Carved Limestone Plinths',
+        wood: 'Brushed Ash & Bronze',
+        textile: 'Raw Hemp Canvas',
+        craftNote: 'Monolithic stone display plinths hand-finished with bush-hammered textures to contrast against mirror-polished bronze.',
+        description: 'A tactile gallery and private salon designed around sculptural stone display monoliths, curved plaster alcoves, and warm indirect illumination.'
+      }
+    ];
+
+    // Testimonials Data
+    const TESTIMONIALS = [
+      {
+        quote: "Roy's Decor poured extraordinary heart, artistry, and patience into our home. Watching their hand-drawn sketches evolve into carved teak and glowing limewash walls was a privilege.",
+        author: "Arundhati & Vikramaditya Sen",
+        role: "Private Residence Patrons",
+        location: "Alipore, Kolkata",
+        project: "The Aurelia Pavilion",
+        image: IMAGES.heroLiving
+      },
+      {
+        quote: "Their devotion to Indian craftsmanship is rare in today's world. Every joint, stone vein, and brass hinge feels like a bespoke heirloom created solely for our guests.",
+        author: "Raghavendra Singhania",
+        role: "Founder, Onda Hospitality Group",
+        location: "Udaipur, Rajasthan",
+        project: "Onda Heritage Boutique Hotel",
+        image: IMAGES.hospitalityLobby
+      },
+      {
+        quote: "Ananya and Rohan possess a painter's eye for light and an architect's rigor for proportion. They turned our residence into a deeply poetic sanctuary that feels effortless to live in.",
+        author: "Meera & Siddharth Malhotra",
+        role: "Art Collectors & Patrons",
+        location: "Lutyens’ Delhi, New Delhi",
+        project: "The Mercer Sky Atelier",
+        image: IMAGES.penthouseLounge
+      }
+    ];
+
+    // Hero Auto-Play Slider Data (Flagship Banner + 4 Featured Indian Projects)
+    const HERO_SLIDES = [
+      {
+        id: 'flagship-banner',
+        projectId: null,
+        title: 'Flagship Atelier',
+        location: 'Sector 29, Faridabad, Haryana',
+        image: IMAGES.archDetail
+      },
+      {
+        id: 'slide-aurelia',
+        projectId: 'aurelia-pavilion',
+        title: 'The Aurelia Pavilion',
+        location: 'Alipore, Kolkata',
+        image: IMAGES.heroLiving
+      },
+      {
+        id: 'slide-mercer',
+        projectId: 'mercer-penthouse',
+        title: 'The Mercer Sky Atelier',
+        location: 'Lutyens’ Delhi, New Delhi',
+        image: IMAGES.penthouseLounge
+      },
+      {
+        id: 'slide-kanso',
+        projectId: 'atelier-kanso',
+        title: 'Kanso Culinary Sanctuary',
+        location: 'Ballygunge, Kolkata',
+        image: IMAGES.minimalKitchen
+      },
+      {
+        id: 'slide-onda',
+        projectId: 'sanctuary-hotel',
+        title: 'Onda Heritage Boutique Hotel',
+        location: 'Udaipur, Rajasthan',
+        image: IMAGES.hospitalityLobby
+      }
+    ];
+
+    // Featured Press & Partner Companies for Continuous Marquee
+    const FEATURED_COMPANIES = [
+      {
+        name: 'Architectural Digest India',
+        styleClass: 'font-regal text-lg sm:text-xl tracking-[0.18em] uppercase'
+      },
+      {
+        name: 'ELLE DECOR INDIA',
+        styleClass: 'font-editorial italic text-2xl sm:text-3xl tracking-wider'
+      },
+      {
+        name: 'GOODHOMES INDIA',
+        styleClass: 'font-ui text-sm sm:text-base tracking-[0.28em] uppercase font-semibold'
+      },
+      {
+        name: 'Better Interiors',
+        styleClass: 'font-editorial text-2xl sm:text-3xl tracking-widest'
+      },
+      {
+        name: 'Vogue Living India',
+        styleClass: 'font-regal text-lg sm:text-xl tracking-[0.22em] uppercase'
+      },
+      {
+        name: 'Design Pataki',
+        styleClass: 'font-editorial italic text-2xl sm:text-3xl tracking-wide'
+      },
+      {
+        name: 'Inside Outside',
+        styleClass: 'font-ui text-sm sm:text-base tracking-[0.26em] uppercase font-medium'
+      },
+      {
+        name: 'Beautiful Homes India',
+        styleClass: 'font-editorial text-2xl sm:text-3xl tracking-wider'
+      }
+    ];
+
+    let currentPage = 'about';
+    let currentProjectFilter = 'All';
+    let currentHeroSlide = 0;
+    let heroSliderInterval = null;
+    let isHeroPaused = false;
+
+    // ==================== PAGE RENDERERS ====================
+
+    function renderAboutPage() {
+      const featuredProjects = PROJECTS.slice(0, 4);
+
+      return `
+        <div class="page-view">
+          <!-- HERO SECTION (Balanced 2-Column Editorial Split + Uncluttered Arch Auto-Play Slider) -->
+          <section class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-8 pb-16 lg:pt-14 lg:pb-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+              
+              <!-- Left Editorial Headline & Intro -->
+              <div class="lg:col-span-6 space-y-7">
+                <div class="font-ui inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-oatmeal border border-bronze/25 text-[11px] uppercase tracking-[0.22em] text-bronze">
+                  <span>Roy's Decor • Bespoke Interior Atelier</span>
+                </div>
+
+                <h1 class="font-regal text-4xl sm:text-5xl lg:text-[56px] font-normal leading-[1.1] tracking-[0.01em] text-charcoal">
+                  Where <span class="font-editorial italic text-bronze text-5xl sm:text-6xl lg:text-[68px]">artistry, devotion</span> &amp; architecture become home.
+                </h1>
+
+                <p class="text-taupe text-base sm:text-lg leading-relaxed max-w-xl">
+                  At Roy's Decor, every space begins as a hand-drawn pencil study and evolves through hundreds of hours of master artisan joinery, natural stone sculpting, and soulful material curation.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-4 pt-2">
+                  <button onclick="switchPage('project')" class="font-ui px-8 py-4 rounded-full bg-charcoal text-alabaster text-xs uppercase tracking-[0.18em] hover:bg-bronze transition-colors duration-300">
+                    Explore Curated Works
+                  </button>
+                  <button onclick="scrollToContactForm()" class="font-ui px-7 py-4 rounded-full border border-bronze/35 text-charcoal text-xs uppercase tracking-[0.18em] hover:bg-oatmeal transition-colors duration-300">
+                    Commission Your Space
+                  </button>
+                </div>
+
+                <!-- Studio Craftsmanship Metrics -->
+                <div class="grid grid-cols-3 gap-6 pt-8 border-t border-bronze/15">
+                  <div>
+                    <p class="font-regal text-2xl sm:text-3xl text-charcoal">12+</p>
+                    <p class="font-ui text-[10px] uppercase tracking-[0.16em] text-taupe mt-1">Years of Artistry</p>
+                  </div>
+                  <div>
+                    <p class="font-regal text-2xl sm:text-3xl text-charcoal">95+</p>
+                    <p class="font-ui text-[10px] uppercase tracking-[0.16em] text-taupe mt-1">Bespoke Sanctuaries</p>
+                  </div>
+                  <div>
+                    <p class="font-regal text-2xl sm:text-3xl text-charcoal">40+</p>
+                    <p class="font-ui text-[10px] uppercase tracking-[0.16em] text-taupe mt-1">Master Artisans</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Architectural Arch Auto-Play Slider (Flagship Banner + 4 Featured Projects) -->
+              <div class="lg:col-span-6 relative"
+                   onmouseenter="pauseHeroSlider()"
+                   onmouseleave="resumeHeroSlider()">
+                
+                <div class="arch-top relative aspect-[4/4.7] bg-stone shadow-[0_25px_60px_rgba(30,27,24,0.12)] border border-bronze/25 overflow-hidden">
+                  ${HERO_SLIDES.map((slide, idx) => `
+                    <div data-hero-slide="${idx}" class="hero-slide ${idx === currentHeroSlide ? 'active' : ''} absolute inset-0 w-full h-full">
+                      <img src="${slide.image}" onerror="this.src='${FALLBACK_IMG}'" alt="${slide.title}" class="w-full h-full object-cover" />
+                      <!-- Subtle Bottom Gradient for Caption Legibility -->
+                      <div class="absolute inset-0 bg-gradient-to-t from-charcoal/75 via-charcoal/10 to-transparent"></div>
+
+                      <!-- Clean Minimal Bottom Overlay: Project Name, Location & All Work CTA -->
+                      <div class="absolute bottom-14 left-6 right-6 sm:left-8 sm:right-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-alabaster">
+                        <div>
+                          <h3 class="font-regal text-xl sm:text-2xl text-alabaster leading-tight">${slide.title}</h3>
+                          <p class="font-editorial italic text-base sm:text-lg text-alabaster/85 mt-0.5">${slide.location}</p>
+                        </div>
+
+                        <button onclick="switchPage('project')"
+                          class="font-ui self-start sm:self-end inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-alabaster text-charcoal text-[11px] uppercase tracking-[0.16em] hover:bg-bronze hover:text-alabaster transition-colors shadow-md shrink-0">
+                          <span>All Work</span>
+                          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        </button>
+                      </div>
+                    </div>
+                  `).join('')}
+
+                  <!-- Slider Prev / Next Controls -->
+                  <button onclick="prevHeroSlide()" aria-label="Previous Showcase Slide"
+                    class="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-alabaster/85 backdrop-blur-md text-charcoal border border-bronze/25 flex items-center justify-center hover:bg-charcoal hover:text-alabaster transition-all shadow-md">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M15 19l-7-7 7-7"/></svg>
+                  </button>
+                  <button onclick="nextHeroSlide()" aria-label="Next Showcase Slide"
+                    class="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-alabaster/85 backdrop-blur-md text-charcoal border border-bronze/25 flex items-center justify-center hover:bg-charcoal hover:text-alabaster transition-all shadow-md">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M9 5l7 7-7 7"/></svg>
+                  </button>
+
+                  <!-- Indicator Dots -->
+                  <div class="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2">
+                    ${HERO_SLIDES.map((_, idx) => `
+                      <button onclick="goToHeroSlide(${idx})" data-hero-dot="${idx}" aria-label="Go to slide ${idx + 1}"
+                        class="h-1.5 rounded-full transition-all duration-300 ${idx === currentHeroSlide ? 'w-7 bg-bronze' : 'w-2 bg-alabaster/60 hover:bg-alabaster'}">
+                      </button>
+                    `).join('')}
+                  </div>
+
+                  <!-- Subtle Auto-Play Progress Bar -->
+                  <div class="absolute bottom-0 left-0 right-0 h-1 bg-alabaster/20 z-20">
+                    <div id="hero-progress-bar" class="h-full bg-bronze animate-slider-progress"></div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </section>
+
+          <!-- SEPARATE SECTION: FEATURED COMMISSIONS (Compact 4-Column Grid + Interactive Eye Icon) -->
+          <section class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-12 md:py-16 border-t border-bronze/15">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+              <div>
+                <p class="font-ui text-xs uppercase tracking-[0.22em] text-bronze">Selected Works</p>
+                <h2 class="font-regal text-2xl sm:text-3xl text-charcoal mt-1">Featured Commissions</h2>
+              </div>
+              <button onclick="switchPage('project')" class="font-ui inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-taupe hover:text-bronze transition-colors self-start sm:self-end">
+                <span>View All Projects</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              ${featuredProjects.map(proj => `
+                <article onclick="openProjectModal('${proj.id}')" class="group cursor-pointer space-y-2.5 bg-alabaster rounded-2xl p-3 border border-bronze/20 hover:border-bronze/50 transition-all shadow-sm">
+                  <div class="relative rounded-xl img-zoom-wrap h-44 bg-stone border border-bronze/15">
+                    <img src="${proj.image}" onerror="this.src='${FALLBACK_IMG}'" alt="${proj.title}" class="w-full h-full object-cover" />
+                    
+                    <!-- Category Pill -->
+                    <div class="font-ui absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-alabaster/95 backdrop-blur-sm text-[9px] uppercase tracking-[0.16em] text-charcoal shadow-sm">
+                      ${proj.category}
+                    </div>
+
+                    <!-- Interactive Eye Icon Quick-View Button -->
+                    <button onclick="event.stopPropagation(); openProjectModal('${proj.id}')"
+                      aria-label="Read full description for ${proj.title}"
+                      title="Inspect Project Details"
+                      class="absolute bottom-2.5 right-2.5 w-8 h-8 rounded-full bg-alabaster/95 backdrop-blur-sm text-charcoal hover:bg-bronze hover:text-alabaster flex items-center justify-center transition-all duration-300 shadow-md">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                      </svg>
+                    </button>
+                  </div>
+
+                  <div class="px-1 pt-0.5 space-y-1">
+                    <div class="flex items-baseline justify-between gap-2">
+                      <h3 class="font-regal text-base text-charcoal group-hover:text-bronze transition-colors truncate">${proj.title}</h3>
+                      <span class="font-editorial italic text-sm text-bronze shrink-0">${proj.year}</span>
+                    </div>
+                    <p class="font-ui text-[10px] uppercase tracking-[0.14em] text-taupe truncate">${proj.location}</p>
+                    <p class="text-xs text-taupe leading-relaxed line-clamp-2 pt-0.5">${proj.description}</p>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- THE ART, EFFORT & CREATIVITY BEHIND EVERY PROJECT -->
+          <section class="bg-oatmeal/80 border-y border-bronze/20 py-20 lg:py-28">
+            <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-16">
+              <div class="max-w-3xl mx-auto text-center space-y-4">
+                <p class="font-ui text-xs uppercase tracking-[0.22em] text-bronze">The Soul of Roy's Decor</p>
+                <h2 class="font-regal text-3xl sm:text-5xl font-normal leading-[1.15] text-charcoal">
+                  The unseen <span class="font-editorial italic text-bronze text-4xl sm:text-6xl">art &amp; devotion</span> behind every detail
+                </h2>
+                <p class="text-taupe text-base leading-relaxed">
+                  We believe true luxury is measured by human touch—the unhurried effort of sketching every molding by hand, selecting individual marble slabs at the quarry, and collaborating directly with master woodworkers.
+                </p>
+              </div>
+
+              <!-- 3 Pillars of Creative Effort -->
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-alabaster rounded-3xl p-7 border border-bronze/20 space-y-4 shadow-sm">
+                  <div class="rounded-2xl img-zoom-wrap aspect-[4/3] bg-stone">
+                    <img src="${IMAGES.craftSketching}" onerror="this.src='${FALLBACK_IMG}'" alt="Hand-drawn architectural drafting at Roy's Decor" class="w-full h-full object-cover" />
+                  </div>
+                  <p class="font-ui text-[10px] uppercase tracking-[0.2em] text-bronze pt-1">I. Hand-Drawn Conception</p>
+                  <h3 class="font-editorial italic text-2xl sm:text-3xl text-charcoal">Ink, Charcoal &amp; Proportion</h3>
+                  <p class="text-sm text-taupe leading-relaxed">
+                    Before digital modeling begins, our principals draft perspective studies and custom joinery profiles by hand—ensuring every arch and shadow line carries human warmth.
+                  </p>
+                </div>
+
+                <div class="bg-alabaster rounded-3xl p-7 border border-bronze/20 space-y-4 shadow-sm">
+                  <div class="rounded-2xl img-zoom-wrap aspect-[4/3] bg-stone">
+                    <img src="${IMAGES.craftWoodwork}" onerror="this.src='${FALLBACK_IMG}'" alt="Artisan timber joinery and custom cabinetry" class="w-full h-full object-cover" />
+                  </div>
+                  <p class="font-ui text-[10px] uppercase tracking-[0.2em] text-bronze pt-1">II. Master Artisan Joinery</p>
+                  <h3 class="font-editorial italic text-2xl sm:text-3xl text-charcoal">Heirloom Wood &amp; Metalwork</h3>
+                  <p class="text-sm text-taupe leading-relaxed">
+                    We partner with generational carpenters, brass casters, and stone carvers to hand-fabricate bespoke furniture, fluted panels, and patinated hardware tailored to each room.
+                  </p>
+                </div>
+
+                <div class="bg-alabaster rounded-3xl p-7 border border-bronze/20 space-y-4 shadow-sm">
+                  <div class="rounded-2xl img-zoom-wrap aspect-[4/3] bg-stone">
+                    <img src="${IMAGES.materialStone}" onerror="this.src='${FALLBACK_IMG}'" alt="Curated natural stone, limewash, and textile swatches" class="w-full h-full object-cover" />
+                  </div>
+                  <p class="font-ui text-[10px] uppercase tracking-[0.2em] text-bronze pt-1">III. Sensory Material Curation</p>
+                  <h3 class="font-editorial italic text-2xl sm:text-3xl text-charcoal">Living Stone, Linen &amp; Patina</h3>
+                  <p class="text-sm text-taupe leading-relaxed">
+                    Each material palette is composed like a fine painting—layering unfilled travertine, hand-loomed tussar silk, and mineral limewash that grows richer with every passing decade.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- FOUNDING PRINCIPALS -->
+          <section class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-20 lg:py-28">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+              <div>
+                <p class="font-ui text-xs uppercase tracking-[0.22em] text-bronze">Creative Leadership</p>
+                <h2 class="font-regal text-3xl sm:text-4xl text-charcoal mt-2">The Principals of Roy's Decor</h2>
+              </div>
+              <p class="text-taupe text-sm max-w-md leading-relaxed">
+                Leading an intimate atelier of interior architects, fine artists, and bespoke furniture makers dedicated to poetic living spaces.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+              <div class="bg-oatmeal/70 rounded-3xl p-6 sm:p-8 border border-bronze/20 flex flex-col sm:flex-row gap-6 items-center">
+                <img src="${IMAGES.architectPortrait1}" onerror="this.src='${FALLBACK_IMG}'" alt="Ananya Roy" class="w-32 h-40 rounded-2xl object-cover shrink-0 bg-stone border border-bronze/20" />
+                <div class="space-y-2 text-center sm:text-left">
+                  <p class="font-ui text-[11px] uppercase tracking-[0.18em] text-bronze">Founder &amp; Artistic Director</p>
+                  <h3 class="font-editorial italic text-3xl text-charcoal">Ananya Roy</h3>
+                  <p class="text-sm text-taupe leading-relaxed">
+                    With a background in fine arts and spatial choreography, Ananya leads bespoke furniture editions, textile curation, and light-filled interior storytelling.
+                  </p>
+                </div>
+              </div>
+
+              <div class="bg-oatmeal/70 rounded-3xl p-6 sm:p-8 border border-bronze/20 flex flex-col sm:flex-row gap-6 items-center">
+                <img src="${IMAGES.architectPortrait2}" onerror="this.src='${FALLBACK_IMG}'" alt="Rohan Roy" class="w-32 h-40 rounded-2xl object-cover shrink-0 bg-stone border border-bronze/20" />
+                <div class="space-y-2 text-center sm:text-left">
+                  <p class="font-ui text-[11px] uppercase tracking-[0.18em] text-bronze">Co-Founder &amp; Principal Architect</p>
+                  <h3 class="font-editorial italic text-3xl text-charcoal">Rohan Roy, COA</h3>
+                  <p class="text-sm text-taupe leading-relaxed">
+                    Specializing in heritage restoration and structural minimalism, Rohan oversees architectural detailing, stone masonry, and master artisan workshops.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderProjectPage() {
+      const categories = ['All', 'Residential', 'Penthouse', 'Hospitality', 'Commercial'];
+      const filtered = currentProjectFilter === 'All'
+        ? PROJECTS
+        : PROJECTS.filter(p => p.category === currentProjectFilter);
+
+      return `
+        <div class="page-view max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-12 lg:py-20">
+          <!-- Header & Filter Bar -->
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-12 border-b border-bronze/20">
+            <div class="space-y-3">
+              <p class="font-ui text-xs uppercase tracking-[0.22em] text-bronze">Roy's Decor • Curated Works</p>
+              <h1 class="font-regal text-4xl sm:text-5xl text-charcoal leading-tight">
+                Bespoke <span class="font-editorial italic text-bronze text-5xl sm:text-6xl">Portfolio</span>
+              </h1>
+              <p class="text-taupe text-sm max-w-xl">
+                Select any commission below to inspect the hand-selected materials, artisan craft hours, and creative story behind the space.
+              </p>
+            </div>
+
+            <!-- Interactive Category Pills -->
+            <div class="font-ui flex flex-wrap gap-2.5">
+              ${categories.map(cat => `
+                <button onclick="filterProjects('${cat}')"
+                  class="px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.16em] transition-all cursor-pointer ${
+                    currentProjectFilter === cat
+                      ? 'bg-charcoal text-alabaster shadow-sm'
+                      : 'bg-oatmeal text-taupe hover:text-charcoal border border-bronze/20'
+                  }">
+                  ${cat}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Editorial Project Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-12 pt-12">
+            ${filtered.map((proj, idx) => `
+              <article onclick="openProjectModal('${proj.id}')" class="group cursor-pointer space-y-4 ${idx % 2 === 1 ? 'md:mt-10' : ''}">
+                <div class="relative rounded-3xl img-zoom-wrap aspect-[4/3] bg-stone border border-bronze/20 shadow-sm">
+                  <img src="${proj.image}" onerror="this.src='${FALLBACK_IMG}'" alt="${proj.title}" class="w-full h-full object-cover" />
+                  <div class="font-ui absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-alabaster/95 backdrop-blur-sm text-[10px] uppercase tracking-[0.18em] text-charcoal">
+                    ${proj.category}
+                  </div>
+                  <div aria-label="View Project Case Study"
+                    class="absolute bottom-4 right-4 w-11 h-11 rounded-full bg-alabaster/95 backdrop-blur-sm text-charcoal flex items-center justify-center opacity-90 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 group-hover:bg-bronze group-hover:text-alabaster transition-all duration-300 shadow-md">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M7 17L17 7M17 7H8M17 7v9"/>
+                    </svg>
+                  </div>
+                </div>
+
+                <div class="flex items-baseline justify-between pt-1">
+                  <div>
+                    <h2 class="font-regal text-2xl text-charcoal group-hover:text-bronze transition-colors">${proj.title}</h2>
+                    <p class="font-ui text-xs uppercase tracking-[0.16em] text-taupe mt-1">${proj.location} &nbsp;•&nbsp; ${proj.area} &nbsp;•&nbsp; <span class="text-bronze">${proj.artisanHours}</span></p>
+                  </div>
+                  <span class="font-editorial italic text-xl text-bronze">${proj.year}</span>
+                </div>
+                <p class="text-sm text-taupe line-clamp-2 italic font-editorial text-lg">“${proj.craftNote}”</p>
+              </article>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderServicePage() {
+      const services = [
+        {
+          num: 'I',
+          title: 'Turnkey Interior Architecture',
+          subtitle: 'Hand-Drafted Concept to Final Handover',
+          desc: 'We orchestrate every architectural layer—from spatial reconfiguration and hand-sketched millwork elevations to bespoke lighting choreography and on-site artisan supervision.',
+          deliverables: ['Hand-Drawn Blueprints & Elevations', 'Bespoke Kitchen & Bath Sanctuary', 'Architectural Lighting Choreography', 'Dedicated On-Site Art Direction'],
+          image: IMAGES.minimalKitchen
+        },
+        {
+          num: 'II',
+          title: 'Custom Artisan Furniture & Brasswork',
+          subtitle: 'One-of-a-Kind Heirloom Editions',
+          desc: 'Roy’s Decor designs proprietary sofas, hand-carved teak dining tables, and sand-cast brass luminaires crafted exclusively in our partner workshops for your residence.',
+          deliverables: ['Custom Teak & Walnut Joinery', 'Hand-Loomed Silk & Linen Upholstery', 'Sand-Cast Brass Hardware', '20th-Century Collectible Sourcing'],
+          image: IMAGES.heroLiving
+        },
+        {
+          num: 'III',
+          title: 'Fine Art Curation & Tactile Styling',
+          subtitle: 'Sculpture, Murals & Sensory Layering',
+          desc: 'A room attains its soul through art. We commission site-specific mineral murals, curate contemporary sculptures, and compose physical stone and textile sample libraries for every client.',
+          deliverables: ['Bespoke Mural & Sculpture Commissions', 'Hand-Curated Material Sample Boxes', '3D Daylight & Shadow Studies', 'White-Glove Final Styling'],
+          image: IMAGES.travertineBath
+        }
+      ];
+
+      const steps = [
+        { step: 'Chapter I', title: 'Listening & Pencil Studies', detail: 'Intimate lifestyle immersion, site light study, and initial hand-drawn spatial sketches.' },
+        { step: 'Chapter II', title: 'Material & Quarry Curation', detail: 'Selecting physical slabs of marble, raw timber grains, and hand-woven textile swatches.' },
+        { step: 'Chapter III', title: 'Workshop & Artisan Craft', detail: 'Hundreds of hours of precision joinery, brass casting, and lime-plaster application.' },
+        { step: 'Chapter IV', title: 'Curation & Living Poetry', detail: 'White-glove installation of bespoke furniture, fine art, and heirloom objects.' }
+      ];
+
+      return `
+        <div class="page-view max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-12 lg:py-20 space-y-24">
+          <!-- Hero Intro -->
+          <div class="max-w-3xl space-y-4">
+            <p class="font-ui text-xs uppercase tracking-[0.22em] text-bronze">Roy's Decor • Disciplines &amp; Craft</p>
+            <h1 class="font-regal text-4xl sm:text-5xl text-charcoal leading-[1.12]">
+              Holistic artistry from architectural bones to <span class="font-editorial italic text-bronze text-5xl sm:text-6xl">hand-finished soul.</span>
+            </h1>
+            <p class="text-taupe text-base sm:text-lg leading-relaxed">
+              Every commission at Roy's Decor receives unhurried creative devotion—uniting architectural discipline with the intimacy of fine decorative art.
+            </p>
+          </div>
+
+          <!-- Detailed Service Blocks -->
+          <div class="space-y-16">
+            ${services.map((srv, index) => `
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center bg-oatmeal/75 rounded-3xl p-6 sm:p-10 border border-bronze/20">
+                <div class="lg:col-span-5 ${index % 2 === 1 ? 'lg:order-2' : ''}">
+                  <div class="rounded-2xl img-zoom-wrap aspect-[4/3] bg-stone border border-bronze/15">
+                    <img src="${srv.image}" onerror="this.src='${FALLBACK_IMG}'" alt="${srv.title}" class="w-full h-full object-cover" />
+                  </div>
+                </div>
+
+                <div class="lg:col-span-7 space-y-5 ${index % 2 === 1 ? 'lg:order-1' : ''}">
+                  <div class="flex items-center gap-3">
+                    <span class="font-regal text-xl text-bronze">${srv.num}</span>
+                    <span class="h-px w-8 bg-bronze/40"></span>
+                    <span class="font-ui text-xs uppercase tracking-[0.18em] text-taupe">${srv.subtitle}</span>
+                  </div>
+
+                  <h2 class="font-regal text-2xl sm:text-3xl text-charcoal">${srv.title}</h2>
+                  <p class="text-taupe text-sm sm:text-base leading-relaxed">${srv.desc}</p>
+
+                  <div class="font-ui grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                    ${srv.deliverables.map(item => `
+                      <div class="flex items-center gap-2.5 text-xs uppercase tracking-[0.12em] text-charcoal">
+                        <span class="w-1.5 h-1.5 rounded-full bg-bronze"></span>
+                        <span>${item}</span>
+                      </div>
+                    `).join('')}
+                  </div>
+
+                  <div class="pt-3">
+                    <button onclick="scrollToContactForm()" class="font-ui inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-bronze hover:text-charcoal transition-colors font-semibold">
+                      <span>Inquire About This Discipline</span>
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- 4-Chapter Studio Process -->
+          <div class="space-y-10">
+            <div class="text-center max-w-2xl mx-auto space-y-3">
+              <p class="font-ui text-xs uppercase tracking-[0.22em] text-bronze">Our Creative Journey</p>
+              <h2 class="font-regal text-3xl sm:text-4xl text-charcoal">Four Chapters of Craftsmanship</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              ${steps.map(st => `
+                <div class="p-7 rounded-3xl bg-alabaster border border-bronze/20 space-y-3 hover:border-bronze transition-colors">
+                  <p class="font-ui text-[11px] uppercase tracking-[0.2em] text-bronze">${st.step}</p>
+                  <h3 class="font-editorial italic text-2xl sm:text-3xl text-charcoal">${st.title}</h3>
+                  <p class="text-sm text-taupe leading-relaxed">${st.detail}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTestimonialsPage() {
+      const marqueeLogos = [...FEATURED_COMPANIES, ...FEATURED_COMPANIES];
+
+      return `
+        <div class="page-view max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-12 lg:py-20 space-y-20">
+          <!-- Header -->
+          <div class="max-w-3xl space-y-4">
+            <p class="font-ui text-xs uppercase tracking-[0.22em] text-bronze">Patron Reflections &amp; Recognition</p>
+            <h1 class="font-regal text-4xl sm:text-5xl text-charcoal leading-[1.12]">
+              Stories from those who inhabit <span class="font-editorial italic text-bronze text-5xl sm:text-6xl">Roy's Decor.</span>
+            </h1>
+          </div>
+
+          <!-- Continuous Uninterrupted Company Logos Marquee -->
+          <div class="py-8 border-y border-bronze/20 overflow-hidden marquee-mask">
+            <div class="marquee-track items-center">
+              ${marqueeLogos.map(company => `
+                <div class="flex items-center shrink-0">
+                  <span class="${company.styleClass} text-charcoal/80 hover:text-bronze transition-colors px-8 sm:px-12 whitespace-nowrap select-none">
+                    ${company.name}
+                  </span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-bronze/45 shrink-0"></span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Client Stories Grid -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            ${TESTIMONIALS.map(item => `
+              <div class="bg-alabaster rounded-3xl border border-bronze/20 overflow-hidden flex flex-col justify-between shadow-sm">
+                <div>
+                  <div class="h-52 bg-stone img-zoom-wrap">
+                    <img src="${item.image}" onerror="this.src='${FALLBACK_IMG}'" alt="${item.project}" class="w-full h-full object-cover" />
+                  </div>
+                  <div class="p-7 sm:p-8 space-y-5">
+                    <!-- 5 Antique Gold Stars -->
+                    <div class="flex items-center gap-1 text-bronze">
+                      ${Array(5).fill('<svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>').join('')}
+                    </div>
+
+                    <blockquote class="font-editorial italic text-2xl text-charcoal leading-snug">
+                      “${item.quote}”
+                    </blockquote>
+                  </div>
+                </div>
+
+                <div class="px-7 sm:px-8 pb-7 pt-4 border-t border-bronze/15">
+                  <p class="font-semibold text-sm text-charcoal">${item.author}</p>
+                  <p class="text-xs text-taupe mt-0.5">${item.role} • ${item.location}</p>
+                  <p class="font-ui text-[11px] uppercase tracking-[0.16em] text-bronze mt-2">Commission: ${item.project}</p>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderContactPage() {
+      return `
+        <div class="page-view max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-12 pb-16 lg:pt-20 lg:pb-20 space-y-16">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-6 space-y-6">
+              <p class="font-ui text-xs uppercase tracking-[0.22em] text-bronze">Roy's Decor • Ateliers &amp; Commissions</p>
+              <h1 class="font-regal text-4xl sm:text-5xl text-charcoal leading-[1.1]">
+                Begin your bespoke <span class="font-editorial italic text-bronze text-5xl sm:text-6xl">design journey.</span>
+              </h1>
+              <p class="text-taupe text-base leading-relaxed">
+                Roy's Decor accepts a limited number of residential, heritage, and hospitality commissions each year so our principals and master artisans can devote unhurried care to every detail.
+              </p>
+
+              <!-- Two Studio Cards -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2">
+                <div class="p-6 rounded-2xl bg-oatmeal border border-bronze/20 space-y-2">
+                  <p class="font-ui text-[11px] uppercase tracking-[0.18em] text-bronze">Flagship Atelier</p>
+                  <h2 class="font-regal text-xl text-charcoal">Faridabad Studio</h2>
+                  <p class="text-sm text-taupe">Sector 29, Faridabad,<br/>Haryana</p>
+                  <p class="font-ui text-xs text-charcoal pt-2">Mon – Sat: 10:00 AM – 7:00 PM IST</p>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-oatmeal border border-bronze/20 space-y-2">
+                  <p class="font-ui text-[11px] uppercase tracking-[0.18em] text-bronze">Eastern India Atelier</p>
+                  <h2 class="font-regal text-xl text-charcoal">Kolkata Studio</h2>
+                  <p class="text-sm text-taupe">Bijoygarh, Jadavpur,<br/>Kolkata-700092</p>
+                  <p class="font-ui text-xs text-charcoal pt-2">Mon – Sat: 10:00 AM – 7:00 PM IST</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Architectural Studio Visual -->
+            <div class="lg:col-span-6">
+              <div class="relative rounded-3xl overflow-hidden border border-bronze/25 aspect-[16/11] bg-stone shadow-md">
+                <img src="${IMAGES.materialStone}" onerror="this.src='${FALLBACK_IMG}'" alt="Roy's Decor Material & Artistry Library" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-gradient-to-t from-charcoal/75 via-charcoal/20 to-transparent flex items-end p-6 sm:p-8">
+                  <div class="text-alabaster space-y-1">
+                    <p class="font-ui text-[10px] uppercase tracking-[0.22em] text-bronze">Private Material &amp; Sketch Library</p>
+                    <p class="font-regal text-2xl">By Private Appointment</p>
+                    <p class="text-xs text-alabaster/85">Press &amp; Collaborations: press@roysdecor.in</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== NAVIGATION & INTERACTION LOGIC ====================
+
+    function switchPage(page) {
+      currentPage = page;
+      const main = document.getElementById('main-content');
+
+      // Clean up active intervals before re-rendering
+      stopHeroSlider();
+
+      // Update active nav links (desktop & mobile)
+      document.querySelectorAll('[data-nav]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-nav') === page);
+      });
+      document.querySelectorAll('[data-nav-mobile]').forEach(btn => {
+        const isCurrent = btn.getAttribute('data-nav-mobile') === page;
+        btn.classList.toggle('font-medium', isCurrent);
+        btn.classList.toggle('text-charcoal', isCurrent);
+      });
+
+      // Update context label in persistent contact form
+      const pageLabels = {
+        about: 'About Us',
+        project: 'Project Portfolio',
+        service: 'Services & Artistry',
+        testimonials: 'Testimonials',
+        contact: 'Contact Atelier'
+      };
+      const contextEl = document.getElementById('form-page-context');
+      if (contextEl) contextEl.textContent = pageLabels[page] || 'About Us';
+
+      // Render active page content & launch page-specific sliders
+      if (page === 'about') {
+        main.innerHTML = renderAboutPage();
+        startHeroSlider();
+      } else if (page === 'project') {
+        main.innerHTML = renderProjectPage();
+      } else if (page === 'service') {
+        main.innerHTML = renderServicePage();
+      } else if (page === 'testimonials') {
+        main.innerHTML = renderTestimonialsPage();
+      } else if (page === 'contact') {
+        main.innerHTML = renderContactPage();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== HERO AUTO-PLAY SLIDER CONTROLS ====================
+
+    function updateHeroSliderUI() {
+      document.querySelectorAll('[data-hero-slide]').forEach((el, idx) => {
+        el.classList.toggle('active', idx === currentHeroSlide);
+      });
+
+      document.querySelectorAll('[data-hero-dot]').forEach((dot, idx) => {
+        if (idx === currentHeroSlide) {
+          dot.classList.remove('w-2', 'bg-alabaster/60');
+          dot.classList.add('w-7', 'bg-bronze');
+        } else {
+          dot.classList.remove('w-7', 'bg-bronze');
+          dot.classList.add('w-2', 'bg-alabaster/60');
+        }
+      });
+
+      // Highlight matching featured thumbnail card below slider
+      document.querySelectorAll('[data-featured-card]').forEach(card => {
+        const cardSlideIdx = parseInt(card.getAttribute('data-featured-card'), 10);
+        if (cardSlideIdx === currentHeroSlide) {
+          card.classList.add('border-bronze', 'shadow-md', 'bg-oatmeal');
+          card.classList.remove('border-bronze/20');
+        } else {
+          card.classList.remove('border-bronze', 'shadow-md', 'bg-oatmeal');
+          card.classList.add('border-bronze/20');
+        }
+      });
+
+      // Restart smooth progress bar animation
+      const bar = document.getElementById('hero-progress-bar');
+      if (bar) {
+        bar.classList.remove('animate-slider-progress');
+        void bar.offsetWidth; // trigger reflow
+        bar.classList.add('animate-slider-progress');
+        if (isHeroPaused) bar.classList.add('paused-progress');
+      }
+    }
+
+    function nextHeroSlide() {
+      currentHeroSlide = (currentHeroSlide + 1) % HERO_SLIDES.length;
+      updateHeroSliderUI();
+    }
+
+    function prevHeroSlide() {
+      currentHeroSlide = (currentHeroSlide - 1 + HERO_SLIDES.length) % HERO_SLIDES.length;
+      updateHeroSliderUI();
+    }
+
+    function goToHeroSlide(index) {
+      currentHeroSlide = index;
+      updateHeroSliderUI();
+      if (!isHeroPaused) {
+        stopHeroSlider();
+        startHeroSlider();
+      }
+    }
+
+    function startHeroSlider() {
+      stopHeroSlider();
+      heroSliderInterval = setInterval(() => {
+        if (!isHeroPaused) nextHeroSlide();
+      }, 4500);
+    }
+
+    function stopHeroSlider() {
+      if (heroSliderInterval) {
+        clearInterval(heroSliderInterval);
+        heroSliderInterval = null;
+      }
+    }
+
+    function pauseHeroSlider() {
+      isHeroPaused = true;
+      const bar = document.getElementById('hero-progress-bar');
+      if (bar) bar.classList.add('paused-progress');
+    }
+
+    function resumeHeroSlider() {
+      isHeroPaused = false;
+      const bar = document.getElementById('hero-progress-bar');
+      if (bar) bar.classList.remove('paused-progress');
+    }
+
+    function filterProjects(category) {
+      currentProjectFilter = category;
+      document.getElementById('main-content').innerHTML = renderProjectPage();
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const hamIcon = document.getElementById('hamburger-icon');
+      const closeIcon = document.getElementById('close-icon');
+      const isHidden = menu.classList.contains('hidden');
+
+      if (isHidden) {
+        menu.classList.remove('hidden');
+        hamIcon.classList.add('hidden');
+        closeIcon.classList.remove('hidden');
+      } else {
+        menu.classList.add('hidden');
+        hamIcon.classList.remove('hidden');
+        closeIcon.classList.add('hidden');
+      }
+    }
+
+    function scrollToContactForm() {
+      const contactSection = document.getElementById('persistent-contact-section');
+      if (contactSection) {
+        contactSection.scrollIntoView({ behavior: 'smooth' });
+        setTimeout(() => {
+          const nameInput = document.getElementById('cf-name');
+          if (nameInput) nameInput.focus();
+        }, 600);
+      }
+    }
+
+    // Project Modal Controls
+    function openProjectModal(projectId) {
+      const proj = PROJECTS.find(p => p.id === projectId);
+      if (!proj) return;
+
+      document.getElementById('modal-img').src = proj.image;
+      document.getElementById('modal-category').textContent = proj.category;
+      document.getElementById('modal-location').textContent = `${proj.location} • ${proj.year}`;
+      document.getElementById('modal-title').textContent = proj.title;
+      document.getElementById('modal-area').textContent = `${proj.area} • ${proj.artisanHours}`;
+      document.getElementById('modal-desc').textContent = proj.description;
+      document.getElementById('modal-craft').textContent = proj.craftNote;
+      document.getElementById('modal-stone').textContent = proj.stone;
+      document.getElementById('modal-wood').textContent = proj.wood;
+      document.getElementById('modal-textile').textContent = proj.textile;
+
+      const modal = document.getElementById('project-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('project-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // Close modal on backdrop click or Escape key
+    document.getElementById('project-modal').addEventListener('click', function(e) {
+      if (e.target === this) closeProjectModal();
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeProjectModal();
+    });
+
+    // Persistent Contact Form Submission Handler
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('cf-name').value.trim();
+      const type = document.getElementById('cf-type').value;
+
+      document.getElementById('universal-contact-form').classList.add('hidden');
+      const successBox = document.getElementById('contact-success-box');
+      const detailText = document.getElementById('success-detail-text');
+      detailText.textContent = `Thank you, ${name}. Our principal design director at Roy's Decor has received your ${type} brief and will reach out within 24 hours.`;
+      successBox.classList.remove('hidden');
+    }
+
+    function resetContactForm() {
+      document.getElementById('universal-contact-form').reset();
+      document.getElementById('contact-success-box').classList.add('hidden');
+      document.getElementById('universal-contact-form').classList.remove('hidden');
+    }
+
+    // Initialize Default View on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      switchPage('about');
+    });
+  </script>
+</body>
+</html>
