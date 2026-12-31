@@ -1,0 +1,33 @@
+/* Sticky frosted header on scroll */
+#site-header.header-scrolled {
+  height: 4.75rem;
+  background-color: rgba(250, 245, 240, 0.88);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px rgba(30, 27, 24, 0.08);
+}
+
+/* Ken Burns zoom + curtain reveal on active hero slide */
+.hero-slide.active img {
+  animation: kenBurnsZoom 6s ease-out forwards, curtainReveal 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes kenBurnsZoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.06); }
+}
+
+@keyframes curtainReveal {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0 0 0% 0); }
+}
+
+/* Scroll-triggered stagger reveal */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
